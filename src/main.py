@@ -3,6 +3,7 @@ from blockfunctions import *
 import os
 import shutil
 from generate_page import generate_page, generate_pages_recursive
+import sys
 
 # copy the files from the static folder to public folder
 def copy_static(source, destination):
@@ -30,20 +31,23 @@ def copy_static(source, destination):
 
 
 def main():
-    destination = "public"
-    source = "static"
+    
+    if len(sys.argv) < 2:
+        basepath = "/" # if no passed argument, default value is "/"
+    else: 
+        basepath = sys.argv[1]  # else passed argument is value of basepath
+    
+    destination = "docs" # destination directory where pages will be generated 
+    source = "static" #where fonts, images, etc. stuffs that need to always be there to stay
+    
+    template_path = "template.html" #html template for the page
+    content_path = "content/" # the folder that contains the contents of pages. 
+    destination_path = "docs/"   # path where pages are generated lives
 
     # copy files/directories from source to dest
     copy_static(source, destination)
-
-    # # generate page from source path to destination path, using the provided template
-    # generate_page("content/index.md", "template.html", "public/index.html")
-    # generate_page("content/blog/glorfindel/index.md", "template.html", "public/blog/glorfindel/index.html")
-    # generate_page("content/blog/majesty/index.md", "template.html", "public/blog/majesty/index.html")
-    # generate_page("content/blog/tom/index.md", "template.html", "public/blog/tom/index.html")
-    # generate_page("content/contact/index.md", "template.html", "public/contact/index.html")
-
-    generate_pages_recursive("content/", "template.html" , "public/")
+    
+    generate_pages_recursive(content_path , template_path , destination_path, basepath)
 
 if __name__ == "__main__":
     main()
